@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apa Nak Makan Tonight?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .animate-pop { animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen flex flex-col items-center justify-center p-6 text-center font-sans selection:bg-amber-200">
+  <div class="max-w-md w-full bg-white rounded-[2.5rem] p-8 sm:p-10 shadow-2xl border-4 border-amber-400 relative overflow-hidden">
+    <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-200 rounded-full opacity-60"></div>
+    <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-orange-200 rounded-full opacity-60"></div>
+    <h1 id="title" class="text-4xl sm:text-5xl font-black bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-8 tracking-tight">Apa nak makan tonight?</h1>
+    <button id="pickBtn" onclick="pickFood()" class="w-full py-5 px-8 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] text-white font-extrabold text-2xl rounded-2xl shadow-lg shadow-orange-500/20 hover:shadow-xl transition-all duration-200 cursor-pointer mb-8">Pilih untuk saya! 🍽️</button>
+    <div id="result" class="hidden min-h-[180px] flex flex-col items-center justify-center p-4 bg-amber-50/50 rounded-2xl border-2 border-dashed border-amber-300">
+      <div id="emoji" class="text-7xl mb-4 filter drop-shadow-md animate-bounce"></div>
+      <div id="dish" class="text-3xl sm:text-4xl font-black text-amber-950 tracking-tight leading-tight"></div>
+    </div>
+  </div>
+  <script>
+    const list = [
+      { n: "Nasi Lemak", e: "🍛" }, { n: "Roti Canai", e: "🫓" }, { n: "Laksa", e: "🍜" },
+      { n: "Satay", e: "🍢" }, { n: "Mee Goreng", e: "🍝" }, { n: "Cendol", e: "🍧" },
+      { n: "Rendang", e: "🥩" }, { n: "Teh Tarik", e: "☕" }, { n: "Mee Rebus", e: "🍜" },
+      { n: "Nasi Kerabu", e: "🍚" }
+    ];
+    function pickFood() {
+      const btn = document.getElementById("pickBtn"), res = document.getElementById("result"), em = document.getElementById("emoji"), ds = document.getElementById("dish");
+      btn.disabled = true; btn.innerText = "Mencari... 🤤"; res.classList.remove("hidden", "animate-pop");
+      let count = 0, interval = setInterval(() => {
+        const r = list[Math.floor(Math.random() * list.length)];
+        em.innerText = r.e; ds.innerText = r.n; count++;
+        if (count > 12) {
+          clearInterval(interval);
+          const final = list[Math.floor(Math.random() * list.length)];
+          em.innerText = final.e; ds.innerText = final.n;
+          res.classList.add("animate-pop"); btn.disabled = false; btn.innerText = "Pilih lagi! 🔄";
+        }
+      }, 65);
+    }
+  </script>
+</body>
+</html>
