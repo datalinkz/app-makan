@@ -14,9 +14,16 @@
   <div class="max-w-md w-full bg-white rounded-[2.5rem] p-8 sm:p-10 shadow-2xl border-4 border-amber-400 relative overflow-hidden">
     <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-200 rounded-full opacity-60"></div>
     <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-orange-200 rounded-full opacity-60"></div>
-    <h1 id="title" class="text-4xl sm:text-5xl font-black bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-8 tracking-tight">Apa nak makan tonight?</h1>
-    <button id="pickBtn" onclick="pickFood()" class="w-full py-5 px-8 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] text-white font-extrabold text-2xl rounded-2xl shadow-lg shadow-orange-500/20 hover:shadow-xl transition-all duration-200 cursor-pointer mb-8">Pilih untuk saya! 🍽️</button>
-    <div id="result" class="hidden min-h-[180px] flex flex-col items-center justify-center p-4 bg-amber-50/50 rounded-2xl border-2 border-dashed border-amber-300">
+    <h1 class="text-4xl sm:text-5xl font-black bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-6 tracking-tight">Apa nak makan tonight?</h1>
+    
+    <div class="mb-6 text-left">
+      <label for="nameInput" class="block text-amber-900 font-bold mb-2 text-sm text-center">Masukkan nama anda untuk mula: 👇</label>
+      <input id="nameInput" type="text" oninput="checkName()" placeholder="Nama anda..." class="w-full px-4 py-3.5 bg-amber-50 border-2 border-amber-200 focus:border-orange-400 focus:outline-none rounded-xl font-bold text-amber-950 transition-all text-center placeholder:text-amber-800/40 placeholder:font-normal">
+    </div>
+
+    <button id="pickBtn" onclick="pickFood()" disabled class="w-full py-5 px-8 bg-gradient-to-r from-gray-300 to-gray-400 text-gray-500 font-extrabold text-2xl rounded-2xl shadow-lg transition-all duration-200 cursor-not-allowed mb-8 opacity-60">Pilih untuk saya! 🍽️</button>
+    <div id="result" class="hidden min-h-[200px] flex flex-col items-center justify-center p-4 bg-amber-50/50 rounded-2xl border-2 border-dashed border-amber-300">
+      <p id="greeting" class="text-amber-800 font-black tracking-wide mb-3 uppercase text-sm"></p>
       <div id="emoji" class="text-7xl mb-4 filter drop-shadow-md animate-bounce"></div>
       <div id="dish" class="text-3xl sm:text-4xl font-black text-amber-950 tracking-tight leading-tight"></div>
     </div>
@@ -28,15 +35,27 @@
       { n: "Rendang", e: "🥩" }, { n: "Teh Tarik", e: "☕" }, { n: "Mee Rebus", e: "🍜" },
       { n: "Nasi Kerabu", e: "🍚" }
     ];
+    function checkName() {
+      const name = document.getElementById("nameInput").value.trim(), btn = document.getElementById("pickBtn");
+      if (name) {
+        btn.removeAttribute("disabled");
+        btn.className = "w-full py-5 px-8 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] text-white font-extrabold text-2xl rounded-2xl shadow-lg shadow-orange-500/20 hover:shadow-xl transition-all duration-200 cursor-pointer mb-8";
+      } else {
+        btn.setAttribute("disabled", "true");
+        btn.className = "w-full py-5 px-8 bg-gradient-to-r from-gray-300 to-gray-400 text-gray-500 font-extrabold text-2xl rounded-2xl shadow-lg transition-all duration-200 cursor-not-allowed mb-8 opacity-60";
+      }
+    }
     function pickFood() {
-      const btn = document.getElementById("pickBtn"), res = document.getElementById("result"), em = document.getElementById("emoji"), ds = document.getElementById("dish");
+      const name = document.getElementById("nameInput").value.trim(), btn = document.getElementById("pickBtn"), res = document.getElementById("result"), gr = document.getElementById("greeting"), em = document.getElementById("emoji"), ds = document.getElementById("dish");
       btn.disabled = true; btn.innerText = "Mencari... 🤤"; res.classList.remove("hidden", "animate-pop");
+      gr.innerText = `Sabar ye ${name}...`;
       let count = 0, interval = setInterval(() => {
         const r = list[Math.floor(Math.random() * list.length)];
         em.innerText = r.e; ds.innerText = r.n; count++;
         if (count > 12) {
           clearInterval(interval);
           const final = list[Math.floor(Math.random() * list.length)];
+          gr.innerText = `OK ${name}, jom makan:`;
           em.innerText = final.e; ds.innerText = final.n;
           res.classList.add("animate-pop"); btn.disabled = false; btn.innerText = "Pilih lagi! 🔄";
         }
